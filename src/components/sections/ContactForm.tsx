@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Phone, Mail, MapPin, Send } from "lucide-react";
 
 export default function ContactForm() {
@@ -68,7 +68,7 @@ export default function ContactForm() {
           {/* Right: form */}
           <div className="rounded-2xl border bg-white p-8 shadow-sm">
             {submitted ? (
-              <div className="flex flex-col items-center justify-center gap-4 py-12 text-center">
+              <div role="status" aria-live="polite" className="flex flex-col items-center justify-center gap-4 py-12 text-center">
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
                   <Send className="h-8 w-8 text-primary" />
                 </div>
@@ -81,8 +81,9 @@ export default function ContactForm() {
               <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-sm font-medium">Namn</label>
+                    <label htmlFor="namn" className="text-sm font-medium">Namn</label>
                     <input
+                      id="namn"
                       required
                       type="text"
                       placeholder="Anna Andersson"
@@ -90,8 +91,9 @@ export default function ContactForm() {
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-sm font-medium">Telefon</label>
+                    <label htmlFor="telefon" className="text-sm font-medium">Telefon</label>
                     <input
+                      id="telefon"
                       required
                       type="tel"
                       placeholder="070-000 00 00"
@@ -101,8 +103,9 @@ export default function ContactForm() {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-medium">E-post</label>
+                  <label htmlFor="epost" className="text-sm font-medium">E-post</label>
                   <input
+                    id="epost"
                     type="email"
                     placeholder="anna@exempel.se"
                     className="rounded-lg border bg-background px-4 py-2.5 text-sm outline-none ring-primary/50 transition focus:ring-2"
@@ -110,8 +113,9 @@ export default function ContactForm() {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-medium">Vad behöver du hjälp med?</label>
+                  <label htmlFor="tjanst" className="text-sm font-medium">Vad behöver du hjälp med?</label>
                   <select
+                    id="tjanst"
                     className="rounded-lg border bg-background px-4 py-2.5 text-sm outline-none ring-primary/50 transition focus:ring-2"
                     defaultValue=""
                   >
@@ -126,8 +130,9 @@ export default function ContactForm() {
                 </div>
 
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-medium">Beskriv problemet kort</label>
+                  <label htmlFor="meddelande" className="text-sm font-medium">Beskriv problemet kort</label>
                   <textarea
+                    id="meddelande"
                     rows={4}
                     placeholder="T.ex. blandaren i badrummet droppar, vill byta toalett..."
                     className="rounded-lg border bg-background px-4 py-2.5 text-sm outline-none ring-primary/50 transition focus:ring-2 resize-none"

@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  weight: ["300", "400", "500", "600", "700", "800"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "VVS Göteborg – Snabb hjälp med blandare & toalett",
@@ -31,7 +36,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="sv">
-      <body className={`${geist.variable} antialiased`}>{children}</body>
+      <body className={`${plusJakarta.variable} antialiased`}>{children}</body>
     </html>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { CheckCircle, Wrench, Toilet, Settings } from "lucide-react";
 
 const packages = [
@@ -62,11 +63,12 @@ export default function Packages() {
           {packages.map(({ icon: Icon, title, items, cta, href, highlight }) => (
             <div
               key={title}
-              className={`relative flex flex-col rounded-2xl border p-8 transition-shadow hover:shadow-lg ${
+              className={cn(
+                "relative flex flex-col rounded-2xl border p-8 transition-shadow hover:shadow-lg",
                 highlight
                   ? "border-primary bg-primary text-primary-foreground shadow-md"
                   : "bg-white"
-              }`}
+              )}
             >
               {highlight && (
                 <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-amber-400 px-4 py-0.5 text-xs font-semibold text-amber-900">
@@ -74,22 +76,24 @@ export default function Packages() {
                 </span>
               )}
               <div
-                className={`mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl ${
+                className={cn(
+                  "mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl",
                   highlight ? "bg-white/20" : "bg-primary/10"
-                }`}
+                )}
               >
-                <Icon className={`h-6 w-6 ${highlight ? "text-white" : "text-primary"}`} />
+                <Icon className={cn("h-6 w-6", highlight ? "text-white" : "text-primary")} />
               </div>
               <h3 className="mb-5 text-xl font-bold">{title}</h3>
               <ul className="mb-8 flex flex-1 flex-col gap-3">
                 {items.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm">
                     <CheckCircle
-                      className={`mt-0.5 h-4 w-4 shrink-0 ${
+                      className={cn(
+                        "mt-0.5 h-4 w-4 shrink-0",
                         highlight ? "text-white/80" : "text-primary"
-                      }`}
+                      )}
                     />
-                    <span className={highlight ? "text-white/90" : "text-muted-foreground"}>
+                    <span className={cn(highlight ? "text-white/90" : "text-muted-foreground")}>
                       {item}
                     </span>
                   </li>

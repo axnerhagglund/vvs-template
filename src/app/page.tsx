@@ -1,5 +1,6 @@
 import Navbar from "@/components/sections/Navbar";
 import Hero from "@/components/sections/Hero";
+import TrustStats from "@/components/sections/TrustStats";
 import WhyUs from "@/components/sections/WhyUs";
 import Packages from "@/components/sections/Packages";
 import HowItWorks from "@/components/sections/HowItWorks";
@@ -12,6 +13,7 @@ export default function Home() {
     <main>
       <Navbar />
       <Hero />
+      <TrustStats />
       <WhyUs />
       <Packages />
       <HowItWorks />
